@@ -1,0 +1,192 @@
+<!DOCTYPE html><!--indica usa html-->
+<html lang="es-CO"> <!--idioma-->
+
+  <!--preguntar atributo syle sirve o si toca ponerlo inline ,(140 141)    es inline-->
+  <head> <!--config web-->
+  <meta charset="UTF-8"> <!--para ñ y asi-->
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"> <!--se adapte si se ve en el cel o pc bien-->
+  <title>Sistema para agendar citas médicas</title>
+    <style type="text/css">
+             body{
+              margin:0;
+              min-height:100vh;
+              background: linear-gradient(to bottom, #8b0099, #ff4d4d);
+              font-family: Arial, sans-serif;
+              text-align:center;
+              padding: 24px 12px;
+              box-sizing: border-box;
+            }
+
+    /* Diamante (responsive) */
+    .diamond-container 
+    {
+      /* Tamaño fluido: mínimo 280px, ideal 70vw, máximo 520px */
+      width: clamp(280px, 70vw, 520px);
+      aspect-ratio: 1 / 1; /* siempre cuadrado */
+      background: linear-gradient(to bottom, #61e8f1, #ffffff);
+      
+      transform: rotate(45deg);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      
+
+      /* para que no se salga nada */
+      overflow: hidden;
+
+      /* sombra para que resalte */
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+      /* margen automático ya no hace falta con flex en body, pero no estorba */
+      margin: 0 auto;
+
+
+      /* animación */
+      animation: diamondSpin 12s linear infinite;
+      margin: 0 auto 140px auto;
+    }
+
+    /* contenido enderezado */
+    .diamond-content {
+      transform: rotate(-45deg);
+      width: 88%;
+      text-align: center;
+      padding-top: 18px;
+      box-sizing: border-box;
+    }
+
+    /* Animación: gira el diamante completo */
+    @keyframes diamondSpin {
+      from { transform: rotate(45deg); }
+      to   { transform: rotate(405deg); } /* 45 + 360 */
+    }
+
+    /* Pausar al pasar el mouse */
+    .diamond-container:hover {
+      animation-play-state: paused;
+    }
+
+    /* Responsivo para imagen y texto */
+    .diamond-content img {
+      width: clamp(140px, 35vw, 220px);
+      height: auto;
+      display: block;
+      margin: 16px auto;
+    }
+
+    .diamond-content h1 {
+      margin: 0;
+      line-height: 1.1;
+      color: red;
+      font-size: clamp(20px, 4vw, 34px);
+    }
+
+    .diamond-content h2 {
+      margin: 8px 0 0 0;
+      color: #ffd000;
+      font-size: clamp(16px, 3vw, 24px);
+    }
+
+    .diamond-content p {
+      margin: 14px 0;
+      font-size: clamp(16px, 2.6vw, 22px);
+    }
+
+    /* links más legibles */
+    .diamond-content nav a{
+      color: #003b3f;
+      font-weight: bold;
+      text-decoration: underline;
+      font-size: 14px;
+    }
+
+    /* Accesibilidad: si el usuario prefiere menos animación */
+    @media (prefers-reduced-motion: reduce) {
+      .diamond-container {
+        animation: none;
+      }
+    }
+
+    /* contenedor del resto del contenido */
+  main{
+    width: 95%;
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: rgba(255,255,255,0.65);
+    border-radius: 16px;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  footer{
+    width: 95%;
+    max-width: 900px;
+    margin: 16px auto 0 auto;
+    background-color: rgba(255,255,255,0.55);
+    border-radius: 16px;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+    </style>
+  </head>
+<body>
+ <!--h1 -   <h1> Soy ...</h1> h6 es tamaño letra-->
+  
+  
+ 
+    <header>
+        <div class="diamond-container">
+          <div class="diamond-content">
+            
+            <h1 style="color:red;">Sistema de agendamiento de citas</h1>
+            <h2 style="color:yellow;">El muerto feliz</h2>
+            <hr>
+               <!--punto para ruta relativa -->
+            <img
+              src="./Images/salud.jpg"
+              alt="logo centro de sanación"
+              width="200"
+              style="display:block; margin: 20px auto"
+            >
+
+            <!--  uso <b> y <i> para negrita y cursiva -->
+            <p style="font-size: 200%;"><b><i>Sales feliz tú o tu esqueletito :D</i></b></p>
+
+            <nav>
+              <a href="index.html">pag princ</a> |
+              <a href="views/Experience.html">pagina exp</a> |
+              <a href="views/contact.html"><strong>pagina contacto</strong></a>
+            </nav>
+
+          </div>
+        </div>
+      </header>
+  
+     <main>
+    <h3>nueva version panel agendamiento de pacientes</h3>
+
+    <!-- <figure>
+       <img src="Images/fotoperf.jpeg" alt="mi foto de perfil" width="200">
+      <figcaption>una calaca shida programando por sobrevivir</figcaption>
+    </figure> -->
+
+    <!-- En este párrafo uso <em>, <mark>, <del>, <ins>, <sub> y <small> -->
+    <p>
+      Nuevo sistema de agendamiento de citas <em>de gestion autonoma</em> muy importante que los pacientes verifiquen dispnonibilidad antes de continuar.
+      <br>
+      el usuario puede usar <mark>tecnologia de punta</mark> o fisioterapia, los medicos pueden agendar espacios libres para las citas medicas
+      El metodo anterior <del>“es una basura”</del> pero ahora digo <ins>“sí con la nueva plataforma web se puede hacer de todo :D”</ins>.
+      ahora tambien puedes: so<sub>bre</sub>vivir. <small>(texto pequeño)</small>
+    </p>
+  </main>
+
+  <!-- Footer principal -->
+  <footer>
+    <p>&copy;2026 diseño realizado jgar. derechos reservados creative commons.</p>
+    <p><a href="https" target="_blank">portal de pacientes</a></p>
+    <p><small>laboratorio ing software 3.</small></p>
+    </footer>
+</body>
+
+</html>
